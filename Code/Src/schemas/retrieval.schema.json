@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retrieval.schema.json",
+  "title": "BehaviorRetrieval",
+  "type": "object",
+  "required": [
+    "task_id",
+    "expected_behavior_id",
+    "expected_behavior_hash",
+    "query",
+    "top_k",
+    "top_m",
+    "recalled",
+    "selected",
+    "analysis"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_behavior_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_behavior_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query": {
+      "type": "string"
+    },
+    "top_k": {
+      "type": "integer"
+    },
+    "top_m": {
+      "type": "integer"
+    },
+    "recalled": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "template_id",
+          "recall_score",
+          "matched_idf",
+          "conflict_count",
+          "fact_comparisons"
+        ],
+        "properties": {
+          "fact_comparisons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "fact_index",
+                "target_fact",
+                "status",
+                "idf",
+                "document_frequency",
+                "instances"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "satisfied",
+                    "conflict",
+                    "unobserved"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "selected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "template_id",
+          "recall_score",
+          "matched_idf",
+          "conflict_count",
+          "fact_comparisons"
+        ],
+        "properties": {
+          "fact_comparisons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "fact_index",
+                "target_fact",
+                "status",
+                "idf",
+                "document_frequency",
+                "instances"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "satisfied",
+                    "conflict",
+                    "unobserved"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "required": [
+        "retriever_version",
+        "retrieval_policy",
+        "recall_embedding",
+        "selection_policy"
+      ],
+      "properties": {
+        "retrieval_policy": {
+          "type": "string",
+          "enum": [
+            "constraint_aware",
+            "embedding_only",
+            "disabled",
+            "random"
+          ]
+        }
+      }
+    }
+  }
+}

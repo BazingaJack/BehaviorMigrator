@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "expected_behavior.schema.json",
+  "title": "ExpectedBehavior",
+  "type": "object",
+  "required": [
+    "expected_behavior_id",
+    "task_id",
+    "project_id",
+    "contract",
+    "contract_address",
+    "function_signature",
+    "goal",
+    "preconditions",
+    "actions",
+    "effects",
+    "return",
+    "events",
+    "ordering_constraints",
+    "structural_facts",
+    "authority",
+    "information_policy",
+    "analysis",
+    "frozen_hash"
+  ],
+  "properties": {
+    "expected_behavior_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract_address": {
+      "type": "string",
+      "minLength": 1
+    },
+    "function_signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal": {
+      "type": "string"
+    },
+    "preconditions": {
+      "type": "array"
+    },
+    "actions": {
+      "type": "array"
+    },
+    "effects": {
+      "type": "array"
+    },
+    "return": {
+      "type": "array"
+    },
+    "events": {
+      "type": "array"
+    },
+    "ordering_constraints": {
+      "type": "array"
+    },
+    "authority": {
+      "type": "object"
+    },
+    "information_policy": {
+      "type": "object",
+      "required": [
+        "focal_implementation_read",
+        "focal_source_body_included"
+      ]
+    },
+    "analysis": {
+      "type": "object"
+    },
+    "frozen_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "structural_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "text",
+          "source",
+          "evidence_quote"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "foundry_task_index.schema.json",
+  "title": "FoundryTaskIndex",
+  "type": "object",
+  "required": ["task_id", "plan_id", "project", "status", "compiler_version"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "plan_id": {"type": "string", "minLength": 1},
+    "project": {"type": "string", "minLength": 1},
+    "status": {
+      "type": "string",
+      "enum": ["adapter_compile_success", "adapter_compile_failed", "scaffold_compile_success", "scaffold_pending", "retrieval_unavailable", "planner_generation_failed", "materialization_failed"]
+    },
+    "compiler_version": {"type": ["string", "null"]}
+  }
+}

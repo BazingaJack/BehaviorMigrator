@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "behavior_instance.schema.json",
+  "title": "BehaviorInstance",
+  "type": "object",
+  "required": [
+    "instance_id",
+    "project_id",
+    "transaction_id",
+    "frame_id",
+    "code_address",
+    "storage_address",
+    "function",
+    "path",
+    "conditions",
+    "timeline",
+    "state_reads",
+    "state_writes",
+    "effects",
+    "return",
+    "events",
+    "analysis",
+    "sender",
+    "trace_from",
+    "calls",
+    "attempts"
+  ],
+  "properties": {
+    "attempts": {
+      "type": "array",
+      "items": {"type": "object", "required": ["attempted_op", "trace_index", "pc", "completed", "reason"]}
+    },
+    "instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transaction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_address": {
+      "type": "string",
+      "minLength": 1
+    },
+    "storage_address": {
+      "type": "string",
+      "minLength": 1
+    },
+    "function": {
+      "type": "object",
+      "required": [
+        "selector",
+        "signature"
+      ]
+    },
+    "path": {
+      "type": "object",
+      "required": [
+        "path_id",
+        "decisions"
+      ]
+    },
+    "state_reads": {
+      "type": "array"
+    },
+    "state_writes": {
+      "type": "array"
+    },
+    "effects": {
+      "type": "array"
+    },
+    "return": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "events": {
+      "type": "array"
+    },
+    "analysis": {
+      "type": "object"
+    },
+    "conditions": {
+      "type": "array"
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "op",
+          "trace_index"
+        ]
+      }
+    },
+    "sender": {
+      "type": "string"
+    },
+    "trace_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trace_index", "pc", "kind", "callee_instance_id", "input", "output", "arguments", "decoded_return", "successful", "committed"],
+        "properties": {
+          "arguments": {"type": "array"},
+          "decoded_return": {"type": "array"},
+          "successful": {"type": "boolean"},
+          "committed": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

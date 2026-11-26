@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "test_plan.schema.json",
+  "title": "TestPlan",
+  "type": "object",
+  "required": ["plan_id", "task_id", "project_id", "expected_behavior_id", "expected_behavior_hash", "planner_input_id", "actors", "fixture", "setup", "focal", "oracles", "allowed_setup_requirements", "retrieval_evidence", "setup_realizations", "information_policy", "execution", "analysis"],
+  "properties": {
+    "plan_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "expected_behavior_hash": {"type": "string"},
+    "actors": {"type": "array"},
+    "setup": {"type": "array", "items": {"type": "object", "required": ["step", "target_function", "arguments", "purpose", "establishes_requirement", "source_evidence", "status"]}},
+    "focal": {"type": "object", "required": ["contract", "contract_address", "function_signature", "caller", "arguments", "value"]},
+    "oracles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "text", "authority", "expected_item", "executable_binding"],
+        "properties": {
+          "authority": {"type": "string", "enum": ["frozen_expected_behavior"]},
+          "expected_item": {"type": "object", "required": ["field", "index"]}
+        }
+      }
+    },
+    "allowed_setup_requirements": {"type": "array", "items": {"type": "object", "required": ["requirement_id", "authority", "text"]}},
+    "retrieval_evidence": {"type": "array", "items": {"type": "string"}},
+    "setup_realizations": {"type": "array", "items": {"type": "string"}},
+    "source_step_disposition": {"type": "array", "items": {"type": "object", "required": ["realization_id", "step", "status", "setup_step", "reason"]}},
+    "information_policy": {
+      "type": "object",
+      "required": ["focal_body_available_to_planner", "target_history_available_to_planner", "expected_behavior_frozen", "vm_store_allowed", "source_oracle_additions_allowed", "source_history_available_to_planner"]
+    },
+    "execution": {
+      "type": "object",
+      "required": ["status", "stage_boundaries", "repair_policy", "reason"],
+      "properties": {
+        "status": {"type": "string", "enum": ["fixture_adapter_required", "retrieval_unavailable", "planner_generation_failed"]}
+      }
+    },
+    "analysis": {"type": "object", "required": ["synthesizer_version", "planner", "knowledge_mode"]}
+  }
+}

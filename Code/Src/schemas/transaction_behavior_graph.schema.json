@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "transaction_behavior_graph.schema.json",
+  "title": "TransactionBehaviorGraph",
+  "type": "object",
+  "required": [
+    "graph_id",
+    "project_id",
+    "chain_id",
+    "tx_hash",
+    "nodes",
+    "edges",
+    "transaction_entry_requirements",
+    "analysis",
+    "versions",
+    "reads",
+    "invocations"
+  ],
+  "properties": {
+    "graph_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "chain_id": {
+      "type": "integer"
+    },
+    "tx_hash": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "from", "to", "trace_index"],
+        "properties": {
+          "type": {"enum": ["CALL_DEPENDENCY", "STATE_DEPENDENCY"]},
+          "decoded_return": {"type": "array"},
+          "committed": {"type": "boolean"},
+          "label": {"type": "string"}
+        }
+      }
+    },
+    "transaction_entry_requirements": {
+      "type": "array"
+    },
+    "analysis": {
+      "type": "object"
+    },
+    "versions": {
+      "type": "object"
+    },
+    "reads": {
+      "type": "array"
+    },
+    "invocations": {
+      "type": "object"
+    }
+  }
+}

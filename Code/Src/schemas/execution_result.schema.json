@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "execution_result.schema.json",
+  "title": "ExecutionResult",
+  "type": "object",
+  "required": [
+    "task_id",
+    "plan_id",
+    "status",
+    "repair_attempts",
+    "terminal_observation"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "setup_binding_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "setup_failure",
+        "focal_failure",
+        "oracle_failure",
+        "generation_failure",
+        "compile_failure",
+        "timeout",
+        "execution_failure_unknown",
+        "not_ready",
+        "fork_unavailable"
+      ]
+    },
+    "repair_attempts": {
+      "type": "integer"
+    },
+    "attempt_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "status",
+          "repair_attempted",
+          "repair_applied"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "repair_attempted": {
+            "type": "boolean"
+          },
+          "repair_applied": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "terminal_observation": {
+      "type": "boolean"
+    },
+    "failure_location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "compile",
+        "deployment_or_setup",
+        "focal_call",
+        "oracle",
+        "timeout",
+        "unknown"
+      ]
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "violations": {
+          "type": "array"
+        },
+        "missing_oracle_markers": {
+          "type": "array"
+        },
+        "oracle_markers_complete": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

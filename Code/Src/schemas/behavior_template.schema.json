@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "behavior_template.schema.json",
+  "title": "BehaviorTemplate",
+  "type": "object",
+  "required": [
+    "template_id",
+    "project_id",
+    "code_version",
+    "function",
+    "path",
+    "conditions",
+    "normalized_behavior",
+    "effects",
+    "events",
+    "instance_ids",
+    "analysis"
+  ],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "function": {
+      "type": "object",
+      "required": [
+        "signature"
+      ]
+    },
+    "path": {
+      "type": "object",
+      "required": [
+        "path_id",
+        "decisions"
+      ]
+    },
+    "normalized_behavior": {
+      "type": "array"
+    },
+    "instance_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "effects": {
+      "type": "array"
+    },
+    "events": {
+      "type": "array"
+    },
+    "analysis": {
+      "type": "object"
+    },
+    "conditions": {
+      "type": "array"
+    }
+  }
+}

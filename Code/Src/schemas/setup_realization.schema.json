@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "setup_realization.schema.json",
+  "title": "SetupRealization",
+  "type": "object",
+  "required": ["realization_id", "task_id", "source_template_id", "source_project_id", "focal_function", "requirements", "producers", "dependency_edges", "transaction_entry_requirements", "external_requirements", "numeric_relations", "magnitude_reference", "source_origins", "analysis"],
+  "properties": {
+    "realization_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "source_template_id": {"type": "string"},
+    "source_project_id": {"type": ["string", "null"]},
+    "focal_function": {"type": ["string", "null"]},
+    "requirements": {"type": "array"},
+    "producers": {"type": "array", "items": {"type": "object", "required": ["template_id", "function", "arguments", "roles", "effects", "requirements", "reads", "admin_guarded"]}},
+    "dependency_edges": {"type": "array", "items": {"type": "object", "required": ["from", "to"]}},
+    "transaction_entry_requirements": {"type": "array"},
+    "external_requirements": {"type": "array"},
+    "numeric_relations": {"type": "array"},
+    "magnitude_reference": {"type": "array"},
+    "source_origins": {"type": "array"},
+    "analysis": {"type": "object", "required": ["recovery_version", "slice_mode", "status", "issues"]}
+  }
+}
